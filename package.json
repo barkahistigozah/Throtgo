@@ -1,0 +1,12 @@
+{
+  "name": "throtgo",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,green \"go run ./backend/cmd/server\" \"cd frontend && bun run dev --host 127.0.0.1\"",
+    "build": "cd frontend && bun run build && cd .. && go build -o bin/throtgo ./backend/cmd/server",
+    "check": "go test ./... && cd frontend && bun run build"
+  },
+  "devDependencies": {
+    "concurrently": "latest"
+  }
+}
